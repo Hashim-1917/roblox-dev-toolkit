@@ -191,6 +191,21 @@ test("InstanceFinder rejects an empty search name", function()
     assert(success == false, "Expected an empty name to be rejected")
 end)
 
+test("Public root arguments reject non-Instances", function()
+    local calls = {
+        function() PartCounter.Count("not an Instance") end,
+        function() ModelAudit.Run("not an Instance") end,
+        function() MapValidator.Validate("not an Instance") end,
+    }
+
+    for _, call in ipairs(calls) do
+        local success, err = pcall(call)
+        assert(not success, "Expected a non-Instance root to be rejected")
+        assert(string.find(tostring(err), "root must be an Instance", 1, true),
+            "Expected a clear root type error")
+    end
+end)
+
 print(string.format(
     "Toolkit tests completed: %d passed, %d failed.",
     passed,
