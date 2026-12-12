@@ -1,4 +1,3 @@
-
 --[[
     Roblox Developer Toolkit
     MapValidator.luau
@@ -10,7 +9,7 @@
 local MapValidator = {}
 
 function MapValidator.Validate(root: Instance, requiredNames: {string}?)
-    assert(root ~= nil, "MapValidator: root cannot be nil")
+    assert(typeof(root) == "Instance", "MapValidator: root must be an Instance")
 
     local report = {
         Valid = true,
