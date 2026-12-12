@@ -37,6 +37,14 @@ test("PartCounter counts parts", function()
     assert(count == 1, "Expected PartCounter to count one part")
 end)
 
+test("PartCounter includes a BasePart root", function()
+    local part = Instance.new("Part")
+    local count = PartCounter.Count(part)
+    part:Destroy()
+
+    assert(count == 1, "Expected the BasePart root to be included")
+end)
+
 test("ModelAudit reports anchored parts", function()
     local folder = Instance.new("Folder")
     local part = Instance.new("Part")
@@ -171,6 +179,16 @@ test("InstanceFinder returns nil when no name matches", function()
     folder:Destroy()
 
     assert(result == nil, "Expected nil for a missing name")
+end)
+
+test("InstanceFinder rejects an empty search name", function()
+    local folder = Instance.new("Folder")
+    local success = pcall(function()
+        InstanceFinder.FindByName(folder, "")
+    end)
+    folder:Destroy()
+
+    assert(success == false, "Expected an empty name to be rejected")
 end)
 
 print(string.format(
