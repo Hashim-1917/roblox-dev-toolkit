@@ -1,4 +1,3 @@
-
 --[[
     Roblox Developer Toolkit
     ModelAudit.luau
@@ -10,7 +9,7 @@
 local ModelAudit = {}
 
 function ModelAudit.Run(root: Instance)
-    assert(root ~= nil, "ModelAudit: root cannot be nil")
+    assert(typeof(root) == "Instance", "ModelAudit: root must be an Instance")
 
     local report = {
         TotalDescendants = 0,
