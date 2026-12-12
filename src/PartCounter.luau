@@ -1,4 +1,3 @@
-
 --[[
     Roblox Developer Toolkit
     PartCounter.luau
@@ -9,7 +8,7 @@
 local PartCounter = {}
 
 function PartCounter.Count(root: Instance): number
-    assert(root ~= nil, "PartCounter: root cannot be nil")
+    assert(typeof(root) == "Instance", "PartCounter: root must be an Instance")
 
     local count = 0
 
