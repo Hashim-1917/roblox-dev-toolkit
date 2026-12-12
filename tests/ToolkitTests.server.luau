@@ -9,6 +9,7 @@ local PartCounter = require(Toolkit.PartCounter)
 local ModelAudit = require(Toolkit.ModelAudit)
 local MapValidator = require(Toolkit.MapValidator)
 local ProjectHealthAnalyzer = require(Toolkit.ProjectHealthAnalyzer)
+local InstanceFinder = require(Toolkit.InstanceFinder)
 
 local passed = 0
 local failed = 0
@@ -114,6 +115,62 @@ test("ProjectHealthAnalyzer rejects a nil root", function()
     end)
 
     assert(success == false, "Expected nil root to be rejected")
+end)
+
+test("InstanceFinder finds matching names", function()
+    local folder = Instance.new("Folder")
+    local first = Instance.new("Part")
+    first.Name = "Target"
+    first.Parent = folder
+
+    local nested = Instance.new("Folder")
+    nested.Parent = folder
+
+    local second = Instance.new("Part")
+    second.Name = "Target"
+    second.Parent = nested
+
+    local matches = InstanceFinder.FindByName(folder, "Target")
+    folder:Destroy()
+
+    assert(#matches == 2, "Expected two objects named Target")
+end)
+
+test("InstanceFinder finds objects by class", function()
+    local folder = Instance.new("Folder")
+    local part = Instance.new("Part")
+    part.Parent = folder
+
+    local nested = Instance.new("Folder")
+    nested.Parent = folder
+
+    local anotherPart = Instance.new("Part")
+    anotherPart.Parent = nested
+
+    local matches = InstanceFinder.FindByClass(folder, "BasePart")
+    folder:Destroy()
+
+    assert(#matches == 2, "Expected two BaseParts")
+end)
+
+test("InstanceFinder returns the first matching object", function()
+    local folder = Instance.new("Folder")
+    local target = Instance.new("Part")
+    target.Name = "UniqueTarget"
+    target.Parent = folder
+
+    local result = InstanceFinder.FindFirstByName(folder, "UniqueTarget")
+    folder:Destroy()
+
+    assert(result == target, "Expected the matching object")
+end)
+
+test("InstanceFinder returns nil when no name matches", function()
+    local folder = Instance.new("Folder")
+    local result = InstanceFinder.FindFirstByName(folder, "Missing")
+    folder:Destroy()
+
+    assert(result == nil, "Expected nil for a missing name")
 end)
 
 print(string.format(
