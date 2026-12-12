@@ -101,6 +101,7 @@ All three functions require a valid Instance root and a non-empty string search 
 
 ## General notes
 
+- Public functions that accept a root require a Roblox Instance and raise a clear argument error for other values.
 - Counts in `ModelAudit` and `ProjectHealthAnalyzer` are descendant-only.
 - `PartCounter` and `InstanceFinder` explicitly include the root when it matches.
 - These tools are lightweight structural checks, not a replacement for profiling, gameplay testing, or security review.
