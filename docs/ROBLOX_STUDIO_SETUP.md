@@ -22,6 +22,7 @@ The folder should contain:
 - `ModelAudit`
 - `MapValidator`
 - `ProjectHealthAnalyzer`
+- `InstanceFinder`
 
 Each module must return its module table.
 
@@ -44,4 +45,4 @@ Each successful test prints `[PASS]`. Failed tests print `[FAIL]` with an error 
 - The tests create temporary Instances and destroy them after each test.
 - Run this in a test place or a safe copy of your experience first.
 - A committed test file is not proof that the tests pass; they must be run in Studio.
-- If Studio reports that it cannot find `ProjectHealthAnalyzer`, check that the ModuleScript is directly inside `ReplicatedStorage > RobloxDevToolkit` and is named exactly `ProjectHealthAnalyzer`.
+- If Studio reports that it cannot find `ProjectHealthAnalyzer`, check that the required ModuleScript is directly inside `ReplicatedStorage > RobloxDevToolkit` and that its name matches the file name without `.luau`.
